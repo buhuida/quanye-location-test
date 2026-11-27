@@ -4,8 +4,8 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <meta name="theme-color" content="#fffdfb"/>
-  <meta name="description" content="圈野 · 绥安主场。跑步或骑行，绕回起点圈下你的地盘。"/>
-  <title>圈野 · 绥安主场</title>
+  <meta name="description" content="漳浦之王 · 绥安主场。跑步或骑行，绕回起点圈下你的地盘。"/>
+  <title>漳浦之王 · 绥安主场</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml"/>
   <link rel="stylesheet" href="./vendor/maplibre/maplibre-gl.css"/>
   <link rel="stylesheet" href="./arena.css"/>
@@ -26,7 +26,7 @@
     <symbol id="a-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   </defs></svg>
   <header class="arena-header">
-    <a class="arena-brand" href="./arena.html"><span class="logo-box"><svg class="icon"><use href="#a-hex"/></svg></span><strong>圈野<span>QUANYE</span></strong></a>
+    <a class="arena-brand" href="./arena.html"><span class="logo-box"><svg class="icon"><use href="#a-hex"/></svg></span><strong>漳浦之王<span>ZHANGPU KING</span></strong></a>
     <span class="town-chip">福建 · 漳浦</span>
     <nav class="desktop-navigation" aria-label="主导航"><button class="selected" data-view="map"><svg class="icon"><use href="#a-map"/></svg>绥安主场</button><button data-view="rank"><svg class="icon"><use href="#a-cup"/></svg>本周排行</button><button data-view="rules">怎么玩</button></nav>
     <button class="simulation-status" id="simulation-status"><span class="status-dot"></span><span>地图试玩</span></button>
@@ -36,9 +36,9 @@
     <div class="landing-poster">
       <div class="landing-art" aria-hidden="true"></div>
       <div class="landing-copy">
-        <p class="landing-kicker"><i></i> 圈野试玩 <span>/</span> 福建 · 漳浦</p>
+        <p class="landing-kicker"><i></i> 漳浦之王试玩 <span>/</span> 福建 · 漳浦</p>
         <h1 id="welcome-title">绕一圈，<br/><em>这块地归你。</em></h1>
-        <p class="landing-lead">跑步或骑行，绕回起点才算圈地。<br/>两人一队，每周日晚结算。</p>
+        <p class="landing-lead">跑步或骑行，绕回起点才算圈地。<br/>两人一队，下一次结算：12月6日（周日）22:00。</p>
         <a class="landing-enter" href="#arena-game">进入绥安主场 <svg class="icon" aria-hidden="true"><use href="#a-arrow"/></svg></a>
       </div>
       <div class="landing-scope" aria-label="试玩开放范围">
@@ -51,23 +51,22 @@
   <main class="arena-layout" id="arena-game">
     <aside class="mission-sidebar">
       <section class="hero-copy"><span class="lobby-kicker">SUIAN / TODAY'S PLAYGROUND</span><h1>今天，<span>圈哪一块？</span></h1><p>跑步或骑行，绕回起点，把主场留下。</p></section>
-      <div class="sidebar-cta"><button class="primary-cta" id="start-capture"><svg class="icon"><use href="#a-hex"/></svg><span>出发圈地</span><svg class="icon"><use href="#a-arrow"/></svg></button><p>和队友一起，把地图换个颜色</p></div>
+      <div class="sidebar-cta"><button class="primary-cta" id="start-capture"><svg class="icon"><use href="#a-hex"/></svg><span>出发</span><svg class="icon"><use href="#a-arrow"/></svg></button><p>和队友一起，把地图换个颜色</p></div>
       <section class="squad-card"><div class="squad-top"><span class="squad-emblem" aria-hidden="true">↗</span><div><span class="micro">双人队伍</span><h2 id="squad-name">紫电小队</h2></div><span class="squad-tag">2人组队</span></div><div class="squad-members" id="squad-members">建队后可邀请 1 名队友</div><div class="squad-metrics"><div><strong id="squad-count">—</strong><span>占领格数</span></div><div><strong id="squad-rank">—</strong><span>本周排名</span></div><div><strong id="squad-share">—</strong><span>领地份额</span></div></div><div class="squad-bottom"><span>本机试玩数据</span><button id="edit-team" type="button">创建双人队 ↗</button></div></section>
-      <section class="leaderboard-section"><div class="section-title"><h2>本周谁的主场？</h2><button data-view="rank" aria-label="查看完整榜单">↗</button></div><div id="sidebar-ranking"></div><p class="settle-note"><svg class="icon"><use href="#a-clock"/></svg>离周日结算还有 <span>暂定</span></p></section>
+      <section class="leaderboard-section"><div class="section-title"><h2>本周谁的主场？</h2><button data-view="rank" aria-label="查看完整榜单">↗</button></div><div id="sidebar-ranking"></div><p class="settle-note"><svg class="icon"><use href="#a-clock"/></svg>离下周日结算还有 <span>暂定</span></p></section>
     </aside>
     <section class="arena-map-panel" aria-label="绥安镇领地争夺地图">
       <div class="map-stage"><svg id="arena-map" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-label="根据绥安镇路网绘制的领地争夺地图，可拖动和缩放" role="img"></svg></div>
-      <div class="map-topline"><div class="area-heading"><span class="map-kicker">SUIAN PLAYGROUND</span><h2>绥安主场<span>今天来占哪块？</span></h2><p class="mobile-play-note">跑步或骑行 · 绕回起点</p></div><div class="map-scope-legend" aria-label="地图边界图例"><span class="scope-line county" aria-hidden="true"></span><span>漳浦县轮廓</span><span class="scope-line town" aria-hidden="true"></span><strong>实线内可圈地</strong><button id="show-county-scope" type="button" aria-pressed="false">查看全县 ↗</button></div><div class="season-box"><span>离周日结算还有</span><strong id="season-countdown">—</strong><small>周日 22:00 · 北京时间</small></div></div>
-      <div class="team-filters" aria-label="筛选队伍领地"><button class="selected" data-filter="all" aria-pressed="true">全部领地</button><button data-filter="violet" aria-pressed="false"><span class="team-dot violet"></span>紫电</button><button data-filter="lime" aria-pressed="false"><span class="team-dot lime"></span>青芒</button><button data-filter="orange" aria-pressed="false"><span class="team-dot orange"></span>橙浪</button><button type="button" data-own-filter data-filter="own" aria-pressed="false" hidden>本队</button></div>
+      <div class="map-topline"><div class="area-heading"><span class="map-kicker">SUIAN PLAYGROUND</span><h2>绥安主场<span>今天来占哪块？</span></h2><p class="mobile-play-note">跑步或骑行 · 绕回起点</p></div><div class="season-box"><span>离下周日结算还有</span><strong id="season-countdown">—</strong><small>12月6日 22:00 · 北京时间</small><button class="departure-button" id="mobile-capture" type="button"><svg class="departure-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 5 4 4-7 4 7 5-4-2 11H5Z"/><path d="M6 21h12"/></svg><span>出发</span><svg class="departure-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div></div>
       <div class="map-controls"><span class="north" aria-hidden="true">N<span>▲</span></span><div class="zoom-group"><button id="arena-zoom-in" aria-label="放大地图">+</button><button id="arena-zoom-out" aria-label="缩小地图">−</button></div><button id="arena-reset" aria-label="恢复地图视角"><svg class="icon"><use href="#a-focus"/></svg></button><button id="arena-grid" aria-label="显示或隐藏领地" aria-pressed="true"><svg class="icon"><use href="#a-grid"/></svg></button></div>
       <section class="activity-feed" aria-label="附近领地动态"><div class="feed-heading"><span><i class="status-dot"></i>附近正在发生</span><button id="simulate-update">刷新动态 ↗</button></div><ul id="activity-list" aria-live="polite"></ul></section>
       <div class="capture-panel" id="capture-panel" hidden><div class="capture-heading"><span class="status-dot"></span><strong>圈地演示进行中</strong><button id="cancel-capture">退出</button></div><p id="capture-instruction" aria-live="polite">点击地图选择起点，再绕一圈回到起点。</p><div class="capture-meta"><span>本次落点 <strong id="capture-points">0</strong></span><span id="capture-closure">尚未开始</span><button id="undo-capture">撤销</button></div><div class="capture-actions"><button class="secondary-cta" id="sample-capture">载入示例闭环</button><button class="primary-cta" id="finish-capture">完成圈地 ↗</button></div></div>
-      <div class="map-bottom"><div class="home-prompt"><span>绥安主场 · 本周联赛</span><strong>今天，圈哪一块？</strong><p>跑步、骑行都可以，绕回起点才算占地。</p></div><button class="primary-cta mobile-capture" id="mobile-capture"><svg class="icon"><use href="#a-hex"/></svg><span>出发圈地</span><svg class="icon"><use href="#a-arrow"/></svg></button><div class="map-legal"><span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · ODbL</span><span>圈地试玩</span></div></div>
+      <div class="map-bottom"><div class="home-prompt"><span>绥安主场 · 本周联赛</span><strong>今天，圈哪一块？</strong><p>跑步、骑行都可以，绕回起点才算占地。</p></div><div class="map-legal"><span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · ODbL</span><span>圈地试玩</span></div></div>
       <div class="arena-toast" id="arena-toast" role="status" aria-live="polite" hidden></div>
       <p class="map-error" id="map-error" role="alert" hidden>地图数据暂未载入，请刷新重试。</p>
     </section>
   </main>
   <nav class="mobile-navigation" aria-label="手机导航"><button class="selected" data-view="map"><svg class="icon"><use href="#a-map"/></svg>主场</button><button data-view="feed"><svg class="icon"><use href="#a-bolt"/></svg>附近</button><button data-view="rank"><svg class="icon"><use href="#a-cup"/></svg>排行</button><button data-view="team"><svg class="icon"><use href="#a-hex"/></svg>我的队伍</button></nav>
-  <dialog id="arena-dialog" aria-labelledby="arena-dialog-title"><div class="dialog-top"><span>QUANYE / SUIAN</span><button id="arena-dialog-close" aria-label="关闭弹窗"><svg class="icon"><use href="#a-close"/></svg></button></div><div id="arena-dialog-content"></div></dialog>
+  <dialog id="arena-dialog" aria-labelledby="arena-dialog-title"><div class="dialog-top"><span>ZHANGPU KING / SUIAN</span><button id="arena-dialog-close" aria-label="关闭弹窗"><svg class="icon"><use href="#a-close"/></svg></button></div><div id="arena-dialog-content"></div></dialog>
 </body>
 </html>

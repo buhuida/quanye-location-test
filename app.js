@@ -195,7 +195,7 @@ function toast(message) {
   toastTimeout = setTimeout(() => { $('#toast').hidden = true; }, 4300);
 }
 
-function showDialog(content, eyebrow = 'QUANYE / 圈野') {
+function showDialog(content, eyebrow = 'ZHANGPU KING / 漳浦之王') {
   $('#dialog-eyebrow').textContent = eyebrow;
   $('#dialog-content').innerHTML = content;
   if (!dialog.open) dialog.showModal();

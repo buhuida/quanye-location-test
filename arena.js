@@ -54,7 +54,7 @@ const buildingKey = document.createElement('aside');
 buildingKey.className = 'street-building-key';
 buildingKey.setAttribute('aria-label', '3D 街区楼体图例');
 buildingKey.innerHTML = `<strong>绥安 · 3D 街区</strong><ul>${Object.values(BUILDING_STYLES).map(({ label, color }) => `<li><i style="--building-swatch:${color}" aria-hidden="true"></i>${label}</li>`).join('')}</ul><small>部分楼体和高度为示意</small>`;
-$('.team-filters').after(buildingKey);
+$('.map-topline').after(buildingKey);
 async function arenaRequest(path, method = 'GET', data, key = session) {
   if (STATIC_PREVIEW) throw new Error('定位测试版暂不提供在线组队。');
   const headers = key ? { 'X-Arena-Session': key } : {};
@@ -244,9 +244,6 @@ function paint() {
   $('#squad-name').textContent = mine?.name || '紫电小队 · 试玩';
   $('#squad-members').textContent = mine ? `${mine.members.join(' ＋ ')} · ${mine.members.length}/2` : '建队后可邀请 1 名队友';
   $('#edit-team').textContent = mine ? '管理队伍 ↗' : '创建双人队 ↗';
-  const ownFilter = $('[data-own-filter]');
-  ownFilter.hidden = !mine;
-  if (mine) ownFilter.dataset.filter = mine.id;
   $('#sidebar-ranking').innerHTML = rankingMarkup();
   townMap?.setTerritoryGrid(territory,teams,state.filter,state.grid);
   townMap?.setPlotLabels(state.grid ? labels : []);
@@ -263,7 +260,7 @@ function openDialog(html) {
   if (!dialog.open) dialog.showModal();
 }
 function showRules() {
-  openDialog(`<h2 id="arena-dialog-title">圈起来，才算你的。</h2><p>跑步和骑行遵循同一个规则：从起点出发，绕一圈回到起点。</p><div class="rule-row"><b>01</b><div><h3>点选地图，模拟一条路线</h3><p>现在可以手动落点，也可以载入一条示例路线。</p></div></div><div class="rule-row"><b>02</b><div><h3>回到起点，闭环才占地</h3><p>演示以回到起点 40 米内为准，路线不能交叉，范围要足够。未闭合的路线不会占地。</p></div></div><div class="rule-row"><b>03</b><div><h3>每格 4㎡</h3><p>只计完整圈住的小格。看全景时，相邻小格会合并显示。</p></div></div><div class="rule-row"><b>04</b><div><h3>周日晚结算</h3><p>演示倒计时暂用北京时间周日 22:00。</p></div></div><p class="dialog-footnote">路线通过地图点选模拟；双人队伍的地盘会同步给其他玩家。</p>`);
+  openDialog(`<h2 id="arena-dialog-title">圈起来，才算你的。</h2><p>跑步和骑行遵循同一个规则：从起点出发，绕一圈回到起点。</p><div class="rule-row"><b>01</b><div><h3>点选地图，模拟一条路线</h3><p>现在可以手动落点，也可以载入一条示例路线。</p></div></div><div class="rule-row"><b>02</b><div><h3>回到起点，闭环才占地</h3><p>演示以回到起点 40 米内为准，路线不能交叉，范围要足够。未闭合的路线不会占地。</p></div></div><div class="rule-row"><b>03</b><div><h3>每格 4㎡</h3><p>只计完整圈住的小格。看全景时，相邻小格会合并显示。</p></div></div><div class="rule-row"><b>04</b><div><h3>周日晚结算</h3><p>下一次结算为北京时间 12 月 6 日（周日）22:00，之后每周日同一时间结算。</p></div></div><p class="dialog-footnote">路线通过地图点选模拟；双人队伍的地盘会同步给其他玩家。</p>`);
 }
 function showRank() {
   openDialog(`<h2 id="arena-dialog-title">本周，谁的小城？</h2><p>绥安主场 · 本机模拟排行</p>${rankingMarkup()}<p class="dialog-footnote">包含双人队伍的共享领地和地图自带的演示队伍。</p>`);
@@ -339,14 +336,6 @@ function showPlotEditor(plot) {
   openDialog(`<h2 id="arena-dialog-title">给这块地起名</h2>${plotForm(plot)}`);
   bindPlotEditor(plot);
 }
-function showCell(cell) {
-  if (cell.owner && state.filter !== 'all' && cell.owner !== state.filter) return;
-  const team = teams[cell.owner];
-  const plot = cell.plotId && sharedPlots.find(item => item.id === cell.plotId);
-  openDialog(`<h2 id="arena-dialog-title">${escapeHtml(plot?.name || (team ? `${team.name}的领地` : '这一格，你来改写。'))}</h2><p>绥安镇区 · 细格 ${cell.row + 1}-${cell.col + 1}</p><div class="dialog-metrics"><div><strong>${escapeHtml(team?.name || '空白')}</strong>当前归属</div><div><strong>4㎡</strong>约 2米 × 2米 / 1格</div></div>${plot && mine?.id === plot.owner ? '<button class="primary-cta" id="rename-plot">编辑地盘文字 ↗</button>' : '<button class="primary-cta" id="detail-capture">体验圈地 ↗</button>'}`);
-  $('#rename-plot')?.addEventListener('click', () => showPlotEditor(plot));
-  $('#detail-capture')?.addEventListener('click', () => { dialog.close(); startCapture(); });
-}
 function feedMarkup(large = false) {
   if (large) return events.map(event => `<li><span style="color:${teams[event.team].color}">${escapeHtml(event.text)}</span><br/>${escapeHtml(event.place)}<time>${event.at}</time></li>`).join('');
   return events.slice(0, 2).map(event => `<li><span class="event-square" style="background:${teams[event.team].color}"></span><span>${escapeHtml(event.text)}</span><time>${event.at}</time></li>`).join('');
@@ -377,10 +366,17 @@ function simulateUpdate() {
 
 function updateCountdown() {
   const now = Date.now();
-  const shifted = new Date(now + 8 * 3600000);
-  const days = (7 - shifted.getUTCDay()) % 7;
-  let target = Date.UTC(shifted.getUTCFullYear(), shifted.getUTCMonth(), shifted.getUTCDate() + days, 22) - 8 * 3600000;
-  if (target <= now) target += 7 * 86400000;
+  // The first scheduled settlement is next Sunday, not tomorrow. Keep a fixed
+  // anchor so reloading the page never moves the deadline another week away.
+  const firstSettlement = Date.parse('2026-12-06T22:00:00+08:00');
+  const week = 7 * 86400000;
+  const target = now < firstSettlement ? firstSettlement : firstSettlement + (Math.floor((now-firstSettlement)/week)+1)*week;
+  const dateLabel = new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric'}).format(new Date(target));
+  const label = now < firstSettlement ? '离下周日结算还有' : '离周日结算还有';
+  $('.season-box > span').textContent = label;
+  $('.season-box > small').textContent = `${dateLabel} 22:00 · 北京时间`;
+  $('.settle-note').innerHTML = `<svg class="icon"><use href="#a-clock"/></svg>${label} <span>${dateLabel} 22:00</span>`;
+  $('#season-countdown').dataset.target = new Date(target).toISOString();
   const remaining = Math.floor((target - now) / 1000);
   const d = Math.floor(remaining / 86400), h = Math.floor(remaining % 86400 / 3600), m = Math.floor(remaining % 3600 / 60);
   $('#season-countdown').textContent = `${String(d).padStart(2, '0')}天 ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
@@ -401,6 +397,7 @@ function startCapture() {
   if (mine?.members.length === 1) { showTeam(); return; }
   if (state.drawing) { toast('继续点选路线，回到起点附近后完成圈地。'); return; }
   state.drawing = true;
+  $('#mobile-capture').classList.add('is-recording');
   state.points = [];
   state.grid = true;
   $('#arena-grid').setAttribute('aria-pressed', 'true');
@@ -408,18 +405,19 @@ function startCapture() {
   svg.classList.add('capturing');
   $('#capture-panel').hidden = false;
   $('#start-capture span').textContent = '正在圈地演示…';
-  $('#mobile-capture span').textContent = '完成本次圈地';
+  $('#mobile-capture span').textContent = '完成';
   renderRoute();
   townMap?.captureMode(true);
 }
 function clearCapture() {
   state.drawing = false;
+  $('#mobile-capture').classList.remove('is-recording');
   state.points = [];
   routeLayer?.replaceChildren();
   svg.classList.remove('capturing');
   $('#capture-panel').hidden = true;
-  $('#start-capture span').textContent = '出发圈地';
-  $('#mobile-capture span').textContent = '出发圈地';
+  $('#start-capture span').textContent = '出发';
+  $('#mobile-capture span').textContent = '出发';
   townMap?.setRoute([]);townMap?.captureMode(false);
 }
 function renderRoute() {
@@ -518,8 +516,6 @@ svg.addEventListener('pointerup', event => {
       if (location.x < 130 || location.x > 890 || location.y < 190 || location.y > 825) toast('请先在可见的领地网格内体验圈地。');
       else if (state.points.length >= 100) toast('最多 100 个演示落点，请完成或退出。');
       else if (!state.points.length || distance(state.points.at(-1), location) >= 4) { state.points.push({ x: location.x, y: location.y }); renderRoute(); }
-    } else if (state.grid) {
-      const cell=territory.cellAtPlane(location);if(cell)showCell(cell);
     }
   }
   pointers.delete(event.pointerId);
@@ -547,11 +543,6 @@ dialog.addEventListener('click', event => {
 $('#arena-zoom-in').addEventListener('click', () => setZoom(state.zoom + .2));
 $('#arena-zoom-out').addEventListener('click', () => setZoom(state.zoom - .2));
 $('#arena-reset').addEventListener('click', resetView);
-$('#show-county-scope')?.addEventListener('click', () => {
-  if (townMap?.scope()) return;
-  else if (townMap) toast('县域轮廓暂不可用，仍可在绥安试玩。');
-  else toast('地图正在载入，请稍后查看漳浦范围。');
-});
 $('#arena-grid').addEventListener('click', () => { state.grid = !state.grid; $('#arena-grid').setAttribute('aria-pressed', String(state.grid)); if (state.initialized) paint(); });
 $('#simulation-status').addEventListener('click', () => toast(STATIC_PREVIEW ? '右侧准星可测试实时定位；圈地仍通过地图点选演示。' : '圈地通过地图点选演示；右侧准星可单独测试实时定位。'));
 $('#simulate-update').addEventListener('click', simulateUpdate);
@@ -579,7 +570,7 @@ async function initialize3D() {
       if(state.drawing){
         if(location.x<130||location.x>890||location.y<190||location.y>825){toast('请在中间的领地网格内体验。');return;}
         if(state.points.length<100&&(!state.points.length||distance(state.points.at(-1),location)>=4)){state.points.push(location);renderRoute();}
-      } else if(state.grid){const cell=territory.cellAtPlane(location);if(cell)showCell(cell);}
+      }
     }});
     svg.style.visibility='hidden';
     paint();

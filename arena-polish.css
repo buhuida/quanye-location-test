@@ -656,7 +656,31 @@ dialog .dialog-footnote { color: #b3bac4; }
 .landing-poster .scope-live { white-space: nowrap; }
 .landing-poster + .landing-rules { display: none; }
 .map-scope-legend button { cursor: pointer; }
+/* A compact royal seal keeps departure beside the weekly deadline. */
+.season-box { pointer-events:auto; overflow:visible; }
+.season-box .departure-button {
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  position:relative; isolation:isolate; min-height:45px; width:100%; margin:6px 0 2px;
+  padding:8px 13px; border:1px solid #5d397d; border-radius:7px 15px 7px 15px;
+  background:linear-gradient(125deg,#8c60b4,#69408f); color:#fff9e8;
+  box-shadow:0 3px 0 #4f2d6d,inset 0 1px 0 #d6b5ed80;
+  font-size:16px; font-weight:850; letter-spacing:.12em; cursor:pointer;
+  touch-action:manipulation;
+}
+.departure-button::before { content:""; position:absolute; inset:4px; border:1px solid #eed1a84d; border-radius:3px 11px 3px 11px; pointer-events:none; }
+.departure-button .departure-crown { width:23px; height:23px; color:#ffe0a0; flex-shrink:0; }
+.departure-button .departure-arrow { width:19px; height:19px; flex-shrink:0; }
+.season-box .departure-button.is-recording { background:linear-gradient(125deg,#648969,#38634d); border-color:#345a43; box-shadow:0 3px 0 #254633; }
+.season-box .departure-button:focus-visible { outline:3px solid #bd99df; outline-offset:4px; }
+.arena-map-panel .map-controls { top:calc(var(--edge) + 145px); }
+@media (max-width:760px) {
+  .season-box { min-width:142px; }
+  .season-box .departure-button { min-height:44px; margin-top:5px; padding:7px 10px; font-size:15px; }
+  .arena-brand > strong { font-size:19px; letter-spacing:1px; }
+  .arena-brand > strong > span { font-size:6px; letter-spacing:1.8px; }
+}
 #locate-me[aria-pressed="true"] { color:#287adf; background:#eaf4ff; }
+#locate-me[aria-pressed="false"] { color:#554069; background:#fffdfc; }
 #locate-me[aria-busy="true"] svg { opacity:.45; }
 #location-status { max-width:100%; width:fit-content; padding:8px 12px; margin:0 0 8px; border:1px solid #d5e3f4; border-radius:12px; background:#fffdfbf5; color:#38638a; font-size:11px; line-height:1.5; pointer-events:none; }
 .static-preview-note { margin:0 0 6px; max-width:340px; padding:5px 8px; border-radius:8px; color:#655676; background:#fffdfbe8; font-size:10px; line-height:1.4; pointer-events:none; }
